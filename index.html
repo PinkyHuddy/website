@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Portfolio of UC Berkeley Applied Mathematics graduate Hudson Smith, featuring data engineering, software engineering, analytics, and machine-learning projects." />
+  <meta name="description" content="Portfolio of UC Berkeley Applied Mathematics graduate Hudson Smith, with municipal aquatics operations experience and projects in analytics and hands-on design." />
   <meta name="theme-color" content="#fcf8ed" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Hudson Smith — Data &amp; Software" />
-  <meta property="og:description" content="Data engineering, software engineering, analytics, and machine-learning projects by UC Berkeley Applied Mathematics graduate Hudson Smith." />
+  <meta property="og:title" content="Hudson Smith — Operations &amp; Analytics" />
+  <meta property="og:description" content="Operations experience, analytics, and hands-on projects by UC Berkeley Applied Mathematics graduate Hudson Smith." />
   <meta property="og:url" content="https://hudsonsmith.dev/" />
   <meta property="og:image" content="https://hudsonsmith.dev/assets/images/me.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <title>Hudson Smith — Data &amp; Software</title>
+  <title>Hudson Smith — Operations &amp; Analytics</title>
   <link rel="canonical" href="https://hudsonsmith.dev/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
@@ -99,27 +99,19 @@
           <p class="meta">UC Berkeley Applied Mathematics Graduate</p>
     
           <p class="lede">
-            Hi, I’m Hudson, a recent UC Berkeley Applied Mathematics graduate who 
-            enjoys building real things that have an either real world uses or add 
-            enjoyment to my life, like my climbing wall!
+            Hi, I’m Hudson. I recently graduated from UC Berkeley with a degree in
+            applied mathematics. I’m looking for operations roles where I can use math and
+            data science, especially in tech. What I liked most about running a shift
+            was working with people and making sure things went smoothly.
           </p>
-    
-          <p>
-            In my projects, I’ve worked with real-world datasets from initial cleaning
-            and exploration through modeling and presentation. That has included writing
-            Python and SQL, working with APIs, comparing machine-learning models, and
-            creating web interfaces for the results.
-          </p>
-    
-          <p>
-            Most recently, I built a climbing wall from the ground up. From planning the 
-            layout to assembling the wall, I saw the project through and through
-            with the help of friends and family. In terms of technical projects 
-            I developed an I-80 closure-risk project using historical weather and 
-            manually reviewed closure records, then deployed its data pipeline with 
-            AWS Lambda and S3. I’ve also analyzed waterpark sales data to study demand 
-            patterns and compare predictive approaches.
-          </p>
+
+          <section class="bio-experience" aria-labelledby="experience-heading">
+            <h3 id="experience-heading">Operations experience</h3>
+            <p><strong>Assistant Pool Manager</strong> · City of Brentwood</p>
+            <p class="meta">Brentwood Family Aquatic Complex · April 2022 – August 2025</p>
+            <p>When someone missed a shift without calling, I had to find cover quickly.
+              I also led biweekly training for more than 30 staff members on teamwork and emergency response.</p>
+          </section>
         </div>
       </div>
     </section>
@@ -129,6 +121,86 @@
       <div class="content">
         <h2>Featured Projects</h2>
     
+        <!-- Waterpark Overview -->
+        <div class ="project-card waterpark">
+          <a class="footer-link icon-link project-github"
+            href="https://github.com/PinkyHuddy/water-park-attendance-dashboard"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="GitHub repository">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <div class="project-side-by-side">
+            <section class="project-graphs">
+              <figure>
+                <img src="assets/graphs/waterpark/ticket_sales_vs_year.png"
+                    alt="Ticket sales per year showing COVID impact">
+                <figcaption>
+                  COVID-19 introduced a structural break in ticket demand, motivating
+                  year-level controls.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <img src="assets/graphs/waterpark/ticket_sales_year.png"
+                    alt="Ticket sales by month">
+                <figcaption>
+                  Strong seasonal patterns justified month-based feature encoding.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <img src="assets/graphs/waterpark/ticket_sales_vs_temp.png"
+                    alt="Ticket sales vs temperature">
+                <figcaption>
+                  Ticket sales increase with temperature, with diminishing returns.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <img src="assets/graphs/waterpark/predicted_ticket_sales_RMSE.png"
+                    alt="RMSE comparison across models">
+                <figcaption>
+                  Linear regression outperformed a neural network baseline on test RMSE.
+                </figcaption>
+              </figure>
+            </section>
+
+            <aside class="project-info">
+              <h3>Operations Analytics: Water Park Attendance Analysis</h3>
+              <p class="meta">Descriptive Analytics · Python · SQL · Tableau</p>
+              <p>
+                Combined transaction records with hourly weather data to examine how
+                seasonality, calendar conditions, and weather relate to estimated attendance.
+              </p>
+              <ul>
+                <li><strong>Data:</strong> 416 operating dates across six observed seasons</li>
+                <li><strong>Analysis:</strong> Weekday, weekend, holiday, temperature, and precipitation patterns</li>
+                <li><strong>Deliverable:</strong> Interactive Tableau dashboard with documented data-quality checks</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+
+        <article class="project-card climbing-wall">
+          <h3>My climbing wall</h3>
+          <p>I wanted a place to climb at home, so I designed the frame myself and built
+            the wall from scratch with help from friends and family. It was my first
+            woodworking project.</p>
+          <div class="wall-photos">
+            <figure>
+              <img src="assets/images/climbing-wall-finished.webp" width="1152" height="1536" loading="lazy"
+                alt="Finished backyard climbing wall with an overhanging face, blue holds, and pads below">
+              <figcaption>The finished wall</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/images/climbing-wall-frame.webp" width="1152" height="1536" loading="lazy"
+                alt="Wooden wall frame lying flat in the yard before assembly">
+              <figcaption>The frame before assembly</figcaption>
+            </figure>
+          </div>
+          <p><a href="https://lnkd.in/p/gcDHkBqY">More build photos and what I learned on LinkedIn</a></p>
+        </article>
+
         <!-- I-80 Donner Pass Closure Risk Dashboard Overview -->
         <div class="project-card road">
           <a class="footer-link icon-link project-github"
@@ -215,66 +287,6 @@
                 <li>Validated performance using chronological winter splits to avoid time leakage.</li>
                 <li>Deployed an AWS Lambda pipeline that saves raw weather, risk history, and latest dashboard JSON to S3.</li>
                 <li>Built a dashboard page to display the latest model risk level and supporting weather context.</li>
-              </ul>
-            </aside>
-          </div>
-        </div>
-    
-        <!-- Waterpark Overview -->
-        <div class ="project-card waterpark">
-          <a class="footer-link icon-link project-github"
-            href="https://github.com/PinkyHuddy/water-park-attendance-dashboard"
-            target="_blank" rel="noopener noreferrer"
-            aria-label="GitHub repository">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <div class="project-side-by-side">
-            <section class="project-graphs">
-              <figure>
-                <img src="assets/graphs/waterpark/ticket_sales_vs_year.png"
-                    alt="Ticket sales per year showing COVID impact">
-                <figcaption>
-                  COVID-19 introduced a structural break in ticket demand, motivating
-                  year-level controls.
-                </figcaption>
-              </figure>
-        
-              <figure>
-                <img src="assets/graphs/waterpark/ticket_sales_year.png"
-                    alt="Ticket sales by month">
-                <figcaption>
-                  Strong seasonal patterns justified month-based feature encoding.
-                </figcaption>
-              </figure>
-        
-              <figure>
-                <img src="assets/graphs/waterpark/ticket_sales_vs_temp.png"
-                    alt="Ticket sales vs temperature">
-                <figcaption>
-                  Ticket sales increase with temperature, with diminishing returns.
-                </figcaption>
-              </figure>
-        
-              <figure>
-                <img src="assets/graphs/waterpark/predicted_ticket_sales_RMSE.png"
-                    alt="RMSE comparison across models">
-                <figcaption>
-                  Linear regression outperformed a neural network baseline on test RMSE.
-                </figcaption>
-              </figure>
-            </section>
-      
-            <aside class="project-info">
-              <h3>Operations Analytics: Water Park Attendance Analysis</h3>
-              <p class="meta">Descriptive Analytics · Python · SQL · Tableau</p>
-              <p>
-                Combined transaction records with hourly weather data to examine how
-                seasonality, calendar conditions, and weather relate to estimated attendance.
-              </p>
-              <ul>
-                <li><strong>Data:</strong> 416 operating dates across six observed seasons</li>
-                <li><strong>Analysis:</strong> Weekday, weekend, holiday, temperature, and precipitation patterns</li>
-                <li><strong>Deliverable:</strong> Interactive Tableau dashboard with documented data-quality checks</li>
               </ul>
             </aside>
           </div>

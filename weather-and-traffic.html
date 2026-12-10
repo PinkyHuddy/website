@@ -47,27 +47,10 @@
   </header>
 
   <main class="weather-page">
-    <header class="dashboard-heading">
-      <p class="section-label">Live Desk</p>
-      <h2>Weather and Traffic</h2>
-      <p class="dashboard-deck">
-        Current conditions, forecast variables and modeled road-closure risk in one operational view.
-      </p>
-      <p class="dateline">Weather and model data updated independently as new observations arrive.</p>
-    </header>
-
-    <div class="status-strip" aria-label="Data pipeline status" aria-live="polite">
-      <span class="status-dot" aria-hidden="true"></span>
-      <strong>Pipeline operational</strong>
-      <span>·</span>
-      <span id="last-updated">Latest data: awaiting S3 connection</span>
-    </div>
-
-    <section class="dashboard-grid" id="conditions" aria-label="Current weather and closure risk">
+    <section class="dashboard-grid" id="conditions" aria-label="Weather and traffic">
       <article class="lead-panel">
-        <p class="eyebrow">Current Conditions</p>
-        <h3 id="weather-location">Forecast area</h3>
-
+        <p class="eyebrow">Current weather</p>
+        <h2 id="weather-location">Donner Pass, California</h2>
         <div class="current-weather">
           <div class="weather-symbol" id="weather-symbol" aria-hidden="true">—</div>
           <div>
@@ -78,7 +61,7 @@
 
         <div class="weather-metrics">
           <div class="metric">
-            <span class="data-label">Precipitation (last 24 hours)</span>
+            <span class="data-label">Precipitation · 24h</span>
             <strong id="precipitation">-- in</strong>
           </div>
           <div class="metric">
@@ -97,58 +80,17 @@
       </article>
 
       <aside class="risk-panel">
-        <p class="eyebrow">Network Outlook</p>
-        <h3>Overall closure risk</h3>
-        <div class="risk-score">
-          <strong id="overall-risk">Pending</strong>
-        </div>
-        <div class="risk-meter" aria-label="Overall road closure risk">
-          <span id="risk-meter-fill"></span>
-        </div>
+        <p class="eyebrow">Traffic outlook</p>
+        <h3>I-80 closure risk</h3>
+        <p class="risk-score"><strong id="overall-risk">—</strong></p>
+        <div class="risk-meter" aria-hidden="true"><span id="risk-meter-fill"></span></div>
         <div class="risk-scale"><span>Low</span><span>Medium</span><span>High</span><span>Extreme</span></div>
-        <p class="risk-summary" id="risk-summary">
-          The latest model output will summarize the primary road hazards here.
-        </p>
-        <p class="placeholder-note">
-          Risk reflects the latest available model output and is not an official closure notice.
-        </p>
+        <p class="risk-summary" id="risk-summary">Loading the 24-hour model outlook…</p>
+        <p class="dateline" id="last-updated" role="status"></p>
+        <p class="placeholder-note">For official highway conditions, check
+          <a href="https://roads.dot.ca.gov/">Caltrans</a> before traveling.</p>
       </aside>
     </section>
-
-    <section class="data-section" id="road-risk">
-      <div class="section-heading-row">
-        <div>
-          <p class="section-label">Model Output</p>
-          <h3>Roads to watch</h3>
-        </div>
-        <p class="section-note">Ranked by predicted probability of closure</p>
-      </div>
-
-      <div class="table-wrap">
-        <table class="road-table">
-          <thead>
-            <tr>
-              <th scope="col">Road</th>
-              <th scope="col">Area</th>
-              <th scope="col">Primary factor</th>
-              <th scope="col">Risk level</th>
-              <th scope="col">Probability</th>
-            </tr>
-          </thead>
-          <tbody id="road-risk-body">
-            <tr>
-              <td>Awaiting model data</td>
-              <td>—</td>
-              <td>—</td>
-              <td><span class="risk-badge low">Pending</span></td>
-              <td>—</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    
   </main>
 </body>
 </html>

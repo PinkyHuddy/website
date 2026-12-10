@@ -734,3 +734,36 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.bio-experience {
+  border-top: 1px solid #b9b2a3;
+  padding-top: 1rem;
+}
+.bio-experience p,
+.climbing-wall p {
+  margin-top: 0.5rem;
+}
+.project-card.climbing-wall {
+  padding: 1.5rem 1.75rem;
+  background: #f2f3e8;
+}
+
+.wall-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.wall-photos figure {
+  margin: 0;
+}
+.wall-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.wall-photos figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+}

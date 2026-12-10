@@ -79,51 +79,35 @@ function renderWeather(data) {
   setText("humidity", `${Math.round(hourly.relative_humidity_2m[latest])}%`);
 }
 
-function createCell(text) {
-  const cell = document.createElement("td");
-  cell.textContent = text;
-  return cell;
-}
-
 function renderRisk(data) {
   const rawRank = String(data.risk_rank || "Unavailable").toLowerCase();
   const riskLevel = RISK_LEVELS[rawRank];
   const rank = riskLevel?.label || "Unavailable";
   const rankClass = riskLevel?.className || "unavailable";
   const probability = Number(data.closure_probability);
-  const probabilityText = Number.isFinite(probability) ? `${(probability * 100).toFixed(1)}%` : "Not provided";
+  const probabilityText = data.closure_probability != null && Number.isFinite(probability) ? `${(probability * 100).toFixed(1)}%` : null;
 
   setText("overall-risk", rank);
   document.getElementById("risk-meter-fill").className = rankClass;
-  setText("risk-summary", riskLevel
-    ? `The latest road-closure model classifies conditions at Donner Pass as ${rank.toLowerCase()} risk.`
-    : "The latest road-closure model returned an unavailable risk level.");
-  setText("last-updated", `Latest model: ${new Date(data.generated_at).toLocaleString()}`);
-
-  const row = document.createElement("tr");
-  row.append(createCell("I-80"), createCell("Donner Pass"), createCell("Latest weather model"));
-
-  const riskCell = document.createElement("td");
-  const badge = document.createElement("span");
-  badge.classList.add("risk-badge", rankClass);
-  badge.textContent = rank;
-  riskCell.append(badge);
-
-  row.append(riskCell, createCell(probabilityText));
-  document.getElementById("road-risk-body").replaceChildren(row);
+  setText("risk-summary", probabilityText
+    ? `The model estimates a ${probabilityText} chance of closure in the next 24 hours.`
+    : "The model did not report a 24-hour closure probability.");
+  setText("last-updated", `Model updated ${new Date(data.generated_at).toLocaleString()}`);
 }
 
 async function refreshDashboard() {
-  const status = document.getElementById("last-updated");
+  let riskLoaded = false;
 
   try {
     const risk = await getJson(LATEST_RISK_KEY);
+    renderRisk(risk);
+    riskLoaded = true;
     const weather = await getJson(risk.weather_s3_key);
     renderWeather(weather);
-    renderRisk(risk);
   } catch (error) {
     console.error("Unable to refresh dashboard:", error);
-    status.textContent = "Latest data unavailable — retrying in one hour";
+    setText("condition", "Weather update unavailable");
+    if (!riskLoaded) setText("risk-summary", "Latest model update unavailable.");
   }
 }
 
