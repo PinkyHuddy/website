@@ -59,6 +59,15 @@ if (liveTextElement && liveTimeElement) {
 }
 
 const overlay = document.getElementById("page-fade");
+const masthead = document.querySelector(".site-header");
+
+if (masthead) {
+  const updateHeaderHeight = () => {
+    document.documentElement.style.setProperty("--masthead-height", `${masthead.offsetHeight}px`);
+  };
+  updateHeaderHeight();
+  new ResizeObserver(updateHeaderHeight).observe(masthead);
+}
 
 if (overlay) {
   document.querySelectorAll('.main-nav a[href^="#"]').forEach(link => {

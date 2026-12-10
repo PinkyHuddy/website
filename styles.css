@@ -123,23 +123,14 @@
   .main-nav a:hover {
     text-decoration: underline;
   }
-  html, body {
-    height: 100%;
-  }
-  
-  body {
-    font-family: "Inter", sans-serif;
-    background: #fcf8ed;
-    color: #111827;
-  }
-  
   .magazine {
-    height: 100%;
+    --section-header-height: var(--masthead-height, 0px);
   }
-  
-  
+
   .page {
-    min-height: 100vh;              /* allow growth */
+    min-height: calc(100vh - var(--section-header-height));
+    min-height: calc(100dvh - var(--section-header-height));
+    scroll-margin-top: var(--section-header-height);
     display: flex;
     justify-content: center;
     padding: 4rem 4rem;
@@ -192,11 +183,11 @@
     margin-top: 2rem;
   }
 
-  @media (width > 700px) {
-    #bio {
-      min-height: auto;
-      padding-top: 2rem;
-    }
+  #bio {
+    align-items: flex-start;
+    padding-top: 2rem;
+    min-height: calc(100vh - var(--masthead-height, 0px));
+    min-height: calc(100dvh - var(--masthead-height, 0px));
   }
 
   .hero {
@@ -781,8 +772,8 @@
   .live-icons a { display: grid; place-items: center; min-width: 28px; min-height: 28px; }
   .live-icons i { font-size: 1.15rem; }
 
-  .magazine { height: auto; }
-  .page { min-height: auto; padding: 2rem var(--page-margin); }
+  .magazine { --section-header-height: 0px; }
+  .page { padding: 2rem var(--page-margin); }
   .page > .content { width: 100%; }
   #bio { padding-top: 0.875rem; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 0.875rem; }
